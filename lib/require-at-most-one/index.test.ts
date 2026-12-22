@@ -1,5 +1,5 @@
 import { AssertTrue, IsExact } from "conditional-type-checks";
-import { RequireAtMostOne } from "..";
+import { Prettify, RequireAtMostOne, UnionToIntersection } from "..";
 
 type JsonFile = { type: "json" };
 type YamlFile = { type: "yaml" };
@@ -63,4 +63,21 @@ function testRequireAtMostOne() {
     // No second type parameter means all keys
     AssertTrue<IsExact<RequireAtMostOne<File>, RequireAtMostOne<File, keyof File>>>,
   ];
+}
+
+function testSinglePropertyUnion() {
+  type Response = { code: string } | { error: string };
+  type Expanded = Prettify<RequireAtMostOne<UnionToIntersection<Response>>>;
+  type assertions = [AssertTrue<IsExact<Expanded, { code: string; error?: never } | { code?: never; error: string }>>];
+
+  function read(response: Expanded): string | undefined {
+    return response.error;
+  }
+
+  read({ code: "ok" });
+  read({ error: "failed" });
+  // @ts-expect-error: the two alternatives are mutually exclusive
+  read({ code: "ok", error: "failed" });
+  // @ts-expect-error: one property is required
+  read({});
 }
