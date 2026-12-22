@@ -278,6 +278,26 @@ facilitate common type transformations. These utilities are available globally.
 - [`Uppercase<StringType>`](https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html#uppercasestringtype) -
   Converts each character in the string to the uppercase version
 
+## Utility type alternatives
+
+Some proposed types can be composed using the existing utilities:
+
+- `MergeUnion` for unions with a single, distinct property in each member ([#423](https://github.com/ts-essentials/ts-essentials/issues/423)) - compose [`RequireAtMostOne`](/lib/require-at-most-one), [`UnionToIntersection`](/lib/union-to-intersection) and [`Prettify`](/lib/prettify) to make all properties accessible while keeping the alternatives mutually exclusive.
+
+  ```ts
+  import type { Prettify, RequireAtMostOne, UnionToIntersection } from "ts-essentials";
+
+  type Response = { code: string } | { error: string };
+  type Expanded = Prettify<RequireAtMostOne<UnionToIntersection<Response>>>;
+  // { code: string; error?: never } | { code?: never; error: string }
+
+  function readError(response: Expanded) {
+    return response.error; // string | undefined
+  }
+  ```
+
+  This composition is intended for single-property alternatives. A union whose members have multiple related properties may lose those relationships when converted to an intersection.
+
 ## TypeScript dependency table
 
 | `ts-essentials` | `typescript` / type of dependency                                                     |
