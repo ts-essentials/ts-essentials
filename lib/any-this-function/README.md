@@ -3,6 +3,9 @@ arguments type `Args` (`any[]` by default) and return type `ReturnType` (`any` b
 
 Use it to describe a function that reads from a typed receiver.
 
+Enable [`strictBindCallApply`](https://www.typescriptlang.org/tsconfig/strictBindCallApply.html) to check the receiver and
+arguments of `.call()`, `.apply()` and `.bind()`. The `strict` option enables this check by default.
+
 ```ts
 import type { AnyThisFunction } from "ts-essentials";
 

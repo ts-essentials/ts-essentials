@@ -19,4 +19,9 @@ function testAnyThisFunction() {
   format.call({ value: 1 }, 2);
   // @ts-expect-error the receiver must have a numeric value
   format.call({ value: "1" }, 2);
+  // @ts-expect-error an unbound call is missing the receiver
+  format(2);
+
+  const bound = format.bind({ value: 1 });
+  type Bound = Assert<IsExact<typeof bound, (precision: number) => string>>;
 }
