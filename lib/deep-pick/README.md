@@ -23,6 +23,14 @@ type EnglishClassNamesOnly = DeepPick<
 >;
 ```
 
+For a readonly array, the filter applies to each element and the result stays readonly.
+
+```ts
+type Students = readonly { name: string; score: number }[];
+type FilteredStudents = DeepPick<Students, readonly { name: never }[]>;
+//   ^? readonly { name: string }[]
+```
+
 It doesn't validate that all `Filter` properties exist in type `Type`:
 
 ```ts
