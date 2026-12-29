@@ -31,6 +31,10 @@ export type DeepPick<Type, Filter> = Type extends Builtin
   ? Filter extends Array<infer FilterValues>
     ? Array<DeepPick<Values, FilterValues>>
     : Type
+  : Type extends ReadonlyArray<unknown>
+  ? Filter extends ReadonlyArray<infer FilterValues>
+    ? { [Key in keyof Type]: DeepPick<Type[Key], FilterValues> }
+    : Type
   : Type extends Promise<infer Value>
   ? Filter extends Promise<infer FilterValue>
     ? Promise<DeepPick<Value, FilterValue>>

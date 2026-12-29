@@ -31,6 +31,10 @@ export type DeepOmit<Type, Filter> = Type extends Builtin
   ? Filter extends Array<infer FilterValues>
     ? Array<DeepOmit<Values, FilterValues>>
     : Type
+  : Type extends ReadonlyArray<unknown>
+  ? Filter extends ReadonlyArray<infer FilterValues>
+    ? { [Key in keyof Type]: DeepOmit<Type[Key], FilterValues> }
+    : Type
   : Type extends Promise<infer Value>
   ? Filter extends Promise<infer FilterValue>
     ? Promise<DeepOmit<Value, FilterValue>>

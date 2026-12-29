@@ -23,6 +23,14 @@ type AnonymousEnglishClass = DeepOmit<
 >;
 ```
 
+For a readonly array, the filter applies to each element and the result stays readonly.
+
+```ts
+type Students = readonly { name: string; score: number }[];
+type FilteredStudents = DeepOmit<Students, readonly { name: never }[]>;
+//   ^? readonly { score: number }[]
+```
+
 It doesn't validate that all `Filter` properties exist in type `Type`:
 
 ```ts
